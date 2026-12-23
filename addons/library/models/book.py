@@ -8,9 +8,16 @@ class Book(models.Model):
     name = fields.Char(required=True)
     author = fields.Char(required=True)
     copies = fields.Integer(default=1)
+    state = fields.Selection(
+        [("available", "Available"), ("issued", "Issued")],
+        default="available", required=True)
 
     @api.constrains("copies")
     def _check_copies(self):
         for book in self:
             if book.copies < 0:
                 raise ValidationError("Copies cannot be negative.")
+
+    def action_toggle(self):
+        for book in self:
+            book.state = "issued" if book.state == "available" else "available"
