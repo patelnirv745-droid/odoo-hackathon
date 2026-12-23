@@ -11,6 +11,7 @@ class Book(models.Model):
     state = fields.Selection(
         [("available", "Available"), ("issued", "Issued")],
         default="available", required=True)
+    member_id = fields.Many2one("library.member", string="Borrowed By")
 
     @api.constrains("copies")
     def _check_copies(self):
@@ -20,4 +21,10 @@ class Book(models.Model):
 
     def action_toggle(self):
         for book in self:
-            book.state = "issued" if book.state == "available" else "available"
+            if book.state == "available":
+                if not book.member_id:
+                    raise ValidationError("Select a member first.")
+                book.state = "issued"
+            else:
+                book.state = "available"
+                book.member_id = False

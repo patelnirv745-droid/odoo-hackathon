@@ -9,7 +9,7 @@
           <field name="state" widget="statusbar"/>
         </header>
         <sheet><group>
-          <field name="name"/><field name="author"/><field name="copies"/>
+          <field name="name"/><field name="author"/><field name="copies"/><field name="member_id" readonly="state == 'issued'"/>
         </group></sheet>
       </form>
     </field>
